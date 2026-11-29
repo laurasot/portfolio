@@ -2,11 +2,13 @@
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
 }
 
 const {
   title = 'Laura Soto · AI Engineer · Cloud Engineer',
   description = 'Sistemas de IA en tiempo real y cloud, documentados por sus decisiones: la restricción, la arquitectura y el porqué.',
+  canonical,
 } = Astro.props;
 ---
 
@@ -20,6 +22,7 @@ const {
     <meta name="author" content="Laura Soto" />
     <meta name="theme-color" content="#0e0f11" />
     <title>{title}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

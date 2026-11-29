@@ -30,7 +30,7 @@
   gap: 32px;
 }
 
-.header a[data-link] {
+.header nav a {
   position: relative;
   display: block;
   padding: 10px 0;
@@ -38,7 +38,7 @@
   text-decoration: none;
 }
 
-.header a[data-link]:hover,
+.header nav a:hover,
 .header a[aria-current] {
   color: var(--text);
 }

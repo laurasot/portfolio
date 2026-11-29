@@ -1,21 +1,25 @@
 ---
 import { nav, profile } from '../../data/v1';
 import styles from './Header.module.css';
+
+const isBlog = Astro.url.pathname.startsWith('/blog');
 ---
 
 <header class={styles.header}>
   <div class={styles.inner}>
-    <a class={styles.brand} href="#inicio">{profile.name}</a>
+    <a class={styles.brand} href="/#inicio">{profile.name}</a>
     <nav class={styles.desktop} aria-label="Secciones">
       <ul>
-        {nav.map((n) => <li><a class="label" href={`#${n.id}`} data-link={n.id}>{n.label}</a></li>)}
+        {nav.map((n) => <li><a class="label" href={`/#${n.id}`} data-link={n.id}>{n.label}</a></li>)}
+        <li><a class="label" href="/blog/" aria-current={isBlog ? 'page' : undefined}>Blog</a></li>
       </ul>
     </nav>
     <details class={styles.menu}>
       <summary class="label">Menú <span class={styles.burger} aria-hidden="true" /></summary>
       <nav aria-label="Secciones">
         <ul>
-          {nav.map((n) => <li><a class="label" href={`#${n.id}`} data-link={n.id}>{n.label}</a></li>)}
+          {nav.map((n) => <li><a class="label" href={`/#${n.id}`} data-link={n.id}>{n.label}</a></li>)}
+          <li><a class="label" href="/blog/" aria-current={isBlog ? 'page' : undefined}>Blog</a></li>
         </ul>
       </nav>
     </details>

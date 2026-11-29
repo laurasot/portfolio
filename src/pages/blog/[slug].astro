@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header/Header.astro';
+import { formatDate, getPosts, readingTime } from '../../data/blog';
+import styles from '../../components/Blog/Blog.module.css';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, date, draft, original } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${title} · Laura Soto`} description={description} canonical={original}>
+  <Header />
+  <main class={styles.page}>
+    <a class="label muted" href="/blog/">← Blog</a>
+    <article class={styles.post}>
+      <h1 class="title">{title}</h1>
+      <p class="label muted">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        {` · ${readingTime(post.body)}`}
+        {draft && ' · Borrador'}
+      </p>
+      {
+        original && (
+          <p class="muted">
+            Publicado originalmente en{' '}
+            <a href={original} target="_blank" rel="noopener noreferrer">Medium</a>.
+          </p>
+        )
+      }
+      <Content />
+    </article>
+  </main>
+</BaseLayout>
