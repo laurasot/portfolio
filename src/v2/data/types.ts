@@ -68,8 +68,8 @@ export interface Script {
   ui: {
     soundPrompt: string;
     continue: string;
-    menu?: string; // obligatorio cuando existan hubs (slice 3)
-    seen?: string;
+    menu: string; // "volver al menú"
+    seen: string; // etiqueta accesible de una opción ya vista
     yes: string;
     no: string;
     exit: string;

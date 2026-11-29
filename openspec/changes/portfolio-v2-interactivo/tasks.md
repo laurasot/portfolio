@@ -62,16 +62,16 @@ Depende de: nada (paralelo a 1). El validador debe pasar con el guion del slice 
 
 Depende de: 1 y 2. Resultado: el modo Ideas usa hub; el cliente sabe pintar y operar cualquier hub. Contenido provisional `[[TODO]]`.
 
-- [ ] 3a.1 Cliente: render del hub y vistos
+- [x] 3a.1 Cliente: render del hub y vistos
   - Archivos: `sala.client.ts` (`hub.options` como botones `.option` reusando `t-option` + botón final `hub.doneLabel` con `data-done`; numeración 1..n+1; opción vista con `data-seen` y `aria-label = "{label} ({ui.seen})"`; al elegir: `markSeen`, `pick`, `enter`; foco inicial en la primera opción no vista; `enter` empieza con `redirect`; hub con `ui: { exit: true }`, `top: 220`), `Sala.module.css` (`[data-seen]` atenuada .55 + marca "✓" por `::after`; `[data-chosen] .option { opacity: .25 }` gana en la elección).
   - Aceptación: v2-preguntas R7/R8/R10, v2-responsive-a11y R4 (foco al hub) y R5 (estado visto anunciable, no solo atenuación). El hub no avanza por clic suelto ni por tiempo.
-- [ ] 3a.2 Cliente: "volver al menú", "Seguir" y retomado
+- [x] 3a.2 Cliente: "volver al menú", "Seguir" y retomado
   - Archivos: `Sala.astro` (`<template id="t-menu">`), `sala.client.ts` (botón "volver al menú" junto a "continuar" en pasos con `menu` y `next !== menu`, sin ser el foco por defecto, no marca visto; `load()` -> `sanitize(JSON.parse(...), id => id in script.steps)`, `null` -> `createState(start)`; conserva `sos` aparte), `es.ts`/`en.ts` (`ui.menu`: "volver al menú" / "back to menu"; `ui.seen`: "visto" / "seen").
   - Aceptación: v2-preguntas R9 (volver sin terminar no marca visto; "Seguir" sí), R11 (retomar en hub restaura `seen`; sesión antigua sin `seen` no falla; estado guardado en `cierre`/`giro` cae a inicio), v2-proyectos R4.
-- [ ] 3a.3 Guion Ideas con hub
+- [x] 3a.3 Guion Ideas con hub
   - Archivos: `es.ts`, `en.ts` (`hub-ideas`: líneas "¿Qué quieres ver?" / "What do you want to see?", `doneLabel` "Ya vi suficiente" / "I have seen enough", opciones `ideas:exp` -> `exp-1`, `ideas:fav` -> `fav`, `ideas:raras` -> `raras` -> `duda`, `done: 'ya-se'`; `menu: 'hub-ideas'` en `exp-1`, `fav`, `raras`, `duda`; `next: 'hub-ideas'` en el último paso de cada rama; `afterQ2` y `a-ideas-otra-vez` apuntan a `hub-ideas` para Ideas) `[EDITORIAL]` etiquetas de las opciones.
   - Aceptación: v2-preguntas R3/R4/R7 (escenarios "abrir una rama" y "rama de dos pasos": `duda` siempre tras `raras`). `validate` pasa (hub bien formado, retorno, paridad es/en de `hub`).
-- [ ] 3a.4 Verificación del slice
+- [x] 3a.4 Verificación del slice
   - `npm run build` verde. Navegador: Ideas -> hub; abrir una rama, "Seguir", ver marca de visto; "volver al menú" sin marcar; "Ya vi suficiente" -> `ya-se`; abrir las 3 -> `ya-se` directo sin ver el hub; retomar en hub con `seen`; estado viejo sin `seen` no rompe.
 
 ---
@@ -80,16 +80,16 @@ Depende de: 1 y 2. Resultado: el modo Ideas usa hub; el cliente sabe pintar y op
 
 Depende de: 3a. Solo guion es/en (sin cambios de cliente).
 
-- [ ] 3b.1 Resultados con hub
+- [x] 3b.1 Resultados con hub
   - Archivos: `es.ts`, `en.ts` (partir `num-1` en `num-1`, `num-2`, `num-prod`, un bloque cada uno; `hub-resultados` con `res:1`, `res:2`, `res:prod`; `menu`/`next` como en Ideas; `afterQ2` -> `hub-resultados`). Contenido provisional en `[[TODO]]` hasta el slice 4. `[EDITORIAL]` etiquetas ("Resultado 1", "Resultado 2", "El sistema en producción").
   - Aceptación: v2-preguntas R7 (tabla Resultados), R10. `validate` pasa.
-- [ ] 3b.2 Honestidad con hub
+- [x] 3b.2 Honestidad con hub
   - Archivos: `es.ts`, `en.ts` (partir `real-1` en `real-1`, `real-2`, `real-3`; `hub-honestidad` con `hon:hizo`, `hon:aprende`, `hon:opinion`). `[EDITORIAL]` etiquetas ("Lo que hizo ella", "Lo que está aprendiendo", "Una opinión suya").
   - Aceptación: v2-preguntas R7 (tabla Honestidad), R10.
-- [ ] 3b.3 Elegancia sin hub
+- [x] 3b.3 Elegancia sin hub
   - Archivos: `es.ts`, `en.ts` (`afterQ2` y Q1 Elegancia -> `menos-1` -> `menos-2` -> `ya-se`; sin hub).
   - Aceptación: v2-preguntas R2 (escenario "Elegancia sin menú"); v2-experiencia R6 (final tras sus 3 proyectos).
-- [ ] 3b.4 Verificación del slice
+- [x] 3b.4 Verificación del slice
   - `npm run build` verde. Navegador: los 4 modos hasta `fin` en es y en; hubs de Resultados y Honestidad con vistos y "todo visto -> ya-se".
 
 ---
@@ -98,22 +98,22 @@ Depende de: 3a. Solo guion es/en (sin cambios de cliente).
 
 Depende de: 3a y 3b. Todo se COPIA a `src/v2/data`; ningún import de `src/data/v1.ts` (v2-proyectos R6). Leer `src/data/v1.ts` solo como fuente. Voz de la v2: tercera persona, breve; reescritura, no copia literal.
 
-- [ ] 4.1 Líneas de los 6 proyectos
+- [x] 4.1 Líneas de los 6 proyectos
   - Archivos: `src/v2/data/projects.es.ts`, `projects.en.ts` (`line` desde `summary` de cada sistema; cueca: `music.text`; stack y enlaces).
   - Aceptación: v2-proyectos R2 (escenario "listado sin TODO de proyecto"; 6 con línea, stack y enlaces, es y en), v2-i18n R2 (paridad `projects`: largo, `url`, `stack.length`).
-- [ ] 4.2 Favoritos y Resultados
+- [x] 4.2 Favoritos y Resultados
   - Archivos: `es.ts`, `en.ts` (`fav`: Traductor, Incident Multiagent, Music Under the Hood; `num-1` Asistente de ventas `<3 s`; `num-2` SpeakFlow `<3 s` rotulado "en desarrollo"; `num-prod` Traductor `<5 s`, "Requisito de latencia", problema + restricción; línea de apertura "Números. Sin adjetivos."). `[EDITORIAL]` qué proyectos llenan favoritos y Resultado 1/2 (aquí por orden y cifra).
   - Aceptación: v2-proyectos R2 (escenario "contenido de la v1 en la sala"), v2-preguntas R7 (el sistema en producción = Traductor, < 5 s).
-- [ ] 4.3 Elegancia y Honestidad "lo que hizo"
+- [x] 4.3 Elegancia y Honestidad "lo que hizo"
   - Archivos: `es.ts`, `en.ts` (`menos-1` x3: Traductor, Incident Multiagent, SpeakFlow; `real-1` desde `profile.statement` adaptado a tercera persona). `[EDITORIAL]` los 3 proyectos de Elegancia.
   - Aceptación: v2-proyectos R2; v2-preguntas R2.
-- [ ] 4.4 Se queda `[[TODO]]` para Laura (NO rellenar)
+- [x] 4.4 Se queda `[[TODO]]` para Laura (NO rellenar)
   - `exp-1`, `raras` x2, `duda`, `real-2`, `real-3`, apertura de `hub-honestidad`/`real-1`, `ui.noscript.who`, en es y en.
   - Aceptación: v2-proyectos R2 escenario "contenido personal pendiente": `V2_STRICT=1` los reporta y solo esos.
-- [ ] 4.5 Traducción al inglés `[EDITORIAL]`
+- [x] 4.5 Traducción al inglés `[EDITORIAL]`
   - Archivos: `en.ts`, `projects.en.ts`. Claude traduce con el mismo tono (decisión 6); misma estructura que es. Laura revisa el inglés después.
   - Aceptación: v2-proyectos R6, v2-i18n R2 (escenario "datos copiados en ambos idiomas"). Paridad estructural pasa.
-- [ ] 4.6 Verificación del slice
+- [x] 4.6 Verificación del slice
   - `npm run build` verde; `V2_STRICT=1 npm run build` lista únicamente TODO personales. `/v2/proyectos` y `/en/v2/projects` sin TODO de proyecto. `grep` de `src/v2` por imports de `src/data` o `v1` = 0. Leer las ramas de Resultados/Favoritos/Elegancia en el navegador en es y en (sin desbordes por textos largos en 390 px).
 
 ---

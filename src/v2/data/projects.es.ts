@@ -21,25 +21,25 @@ const data: PageData = {
   projects: [
     {
       name: 'Incident Multiagent',
-      line: '[[TODO: una línea sobre Incident Multiagent]]',
+      line: 'Ayuda a investigar incidentes en AWS en lenguaje natural, consultando CloudWatch y la web.',
       stack: ['Multi-Agent', 'AWS Bedrock', 'AgentCore', 'Strands SDK', 'MCP', 'CloudWatch', 'CDK'],
       links: [{ label: 'GitHub', url: 'https://github.com/laurasot/incident-multiagent' }],
     },
     {
       name: 'Traductor de lengua de señas con IA',
-      line: '[[TODO: una línea sobre el traductor de lengua de señas]]',
+      line: 'Traduce contenido hablado a lengua de señas para un medio líder en Chile.',
       stack: ['Generative AI', 'RAG', 'Python', 'Go', 'TypeScript', 'Real-time Streaming'],
       links: [],
     },
     {
       name: 'Asistente de ventas en tiempo real',
-      line: '[[TODO: una línea sobre el asistente de ventas]]',
+      line: 'Reconoce qué proyecto se menciona en una conversación y lo muestra al ingeniero comercial.',
       stack: ['Real-time AI', 'NLP', 'Video Streaming', 'TLS', 'Context Detection'],
       links: [],
     },
     {
       name: 'SpeakFlow',
-      line: '[[TODO: una línea sobre SpeakFlow]]',
+      line: 'En desarrollo: sugiere respuestas durante reuniones en otro idioma.',
       stack: ['Electron + React', 'TypeScript', 'FastAPI', 'LangChain', 'Groq', 'Deepgram'],
       links: [
         { label: 'Backend API', url: 'https://github.com/laurasot/speakflow-api' },
@@ -48,7 +48,7 @@ const data: PageData = {
     },
     {
       name: 'Music Under the Hood',
-      line: '[[TODO: una línea sobre Music Under the Hood]]',
+      line: 'En desarrollo: extrae acordes, tonalidad, tempo y estructura armónica desde audio.',
       stack: ['Python', 'Librosa', 'PyTorch', 'Machine Learning', 'Music Theory'],
       links: [
         {
@@ -59,7 +59,7 @@ const data: PageData = {
     },
     {
       name: 'Interpretaciones de cueca',
-      line: '[[TODO: una línea sobre las interpretaciones de cueca]]',
+      line: 'Cuecas experimentales de Patricio Fuentes al piano, con un enfoque contemporáneo.',
       stack: ['Piano', 'Cueca', 'Folclor', 'Performance'],
       links: [],
     },

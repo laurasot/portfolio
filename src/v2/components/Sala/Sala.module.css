@@ -312,6 +312,15 @@
   outline-offset: 4px;
 }
 
+.option[data-seen] {
+  opacity: 0.55;
+}
+
+.option[data-seen]::after {
+  content: ' ✓' / '';
+  margin-left: 0.4em;
+}
+
 [data-chosen] .option {
   opacity: 0.25;
 }
