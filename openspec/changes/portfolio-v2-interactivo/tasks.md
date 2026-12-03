@@ -81,7 +81,7 @@ Depende de: 1 y 2. Resultado: el modo Ideas usa hub; el cliente sabe pintar y op
 Depende de: 3a. Solo guion es/en (sin cambios de cliente).
 
 - [x] 3b.1 Resultados con hub
-  - Archivos: `es.ts`, `en.ts` (partir `num-1` en `num-1`, `num-2`, `num-prod`, un bloque cada uno; `hub-resultados` con `res:1`, `res:2`, `res:prod`; `menu`/`next` como en Ideas; `afterQ2` -> `hub-resultados`). Contenido provisional en `[[TODO]]` hasta el slice 4. `[EDITORIAL]` etiquetas ("Resultado 1", "Resultado 2", "El sistema en producción").
+  - Archivos: `es.ts`, `en.ts` (partir `num-1` en `num-1`, `num-2`, `num-prod`, un bloque cada uno; `hub-resultados` con `res:1`, `res:2`, `res:prod`; `menu`/`next` como en Ideas; `afterQ2` -> `hub-resultados`). Contenido provisional en `[[TODO]]` hasta el slice 4. `[EDITORIAL]` etiquetas ("Resultado 1", "Resultado 2", "Traductor de lengua de señas").
   - Aceptación: v2-preguntas R7 (tabla Resultados), R10. `validate` pasa.
 - [x] 3b.2 Honestidad con hub
   - Archivos: `es.ts`, `en.ts` (partir `real-1` en `real-1`, `real-2`, `real-3`; `hub-honestidad` con `hon:hizo`, `hon:aprende`, `hon:opinion`). `[EDITORIAL]` etiquetas ("Lo que hizo ella", "Lo que está aprendiendo", "Una opinión suya").
@@ -103,7 +103,7 @@ Depende de: 3a y 3b. Todo se COPIA a `src/v2/data`; ningún import de `src/data/
   - Aceptación: v2-proyectos R2 (escenario "listado sin TODO de proyecto"; 6 con línea, stack y enlaces, es y en), v2-i18n R2 (paridad `projects`: largo, `url`, `stack.length`).
 - [x] 4.2 Favoritos y Resultados
   - Archivos: `es.ts`, `en.ts` (`fav`: Traductor, Incident Multiagent, Music Under the Hood; `num-1` Asistente de ventas `<3 s`; `num-2` SpeakFlow `<3 s` rotulado "en desarrollo"; `num-prod` Traductor `<5 s`, "Requisito de latencia", problema + restricción; línea de apertura "Números. Sin adjetivos."). `[EDITORIAL]` qué proyectos llenan favoritos y Resultado 1/2 (aquí por orden y cifra).
-  - Aceptación: v2-proyectos R2 (escenario "contenido de la v1 en la sala"), v2-preguntas R7 (el sistema en producción = Traductor, < 5 s).
+  - Aceptación: v2-proyectos R2 (escenario "contenido de la v1 en la sala"), v2-preguntas R7 (la tercera opción = Traductor, < 5 s).
 - [x] 4.3 Elegancia y Honestidad "lo que hizo"
   - Archivos: `es.ts`, `en.ts` (`menos-1` x3: Traductor, Incident Multiagent, SpeakFlow; `real-1` desde `profile.statement` adaptado a tercera persona). `[EDITORIAL]` los 3 proyectos de Elegancia.
   - Aceptación: v2-proyectos R2; v2-preguntas R2.

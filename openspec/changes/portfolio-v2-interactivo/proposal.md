@@ -29,7 +29,7 @@ La v2 (`src/v2/**`, rutas `/v2` y `/en/v2`) es una "sala" guionada con una estat
    - "Ya vi suficiente", o haber visto todo, lleva al final compartido: `ya-se` → `quien` → `giro` → `fin`.
    - El conjunto de vistos se guarda en el `sessionStorage` de retomado ya existente (`v2.state`).
    - Ideas: exp-1 (el experimento que casi no funcionó), fav (mis favoritos), raras + duda (lo que salió raro).
-   - Resultados: Resultado 1, Resultado 2, El sistema en producción (Traductor de lengua de señas, < 5 s).
+   - Resultados: Resultado 1, Resultado 2, Traductor de lengua de señas (< 5 s).
    - Honestidad: lo que hizo ella, lo que está aprendiendo, una opinión suya.
    - Elegancia: sin menú. Muestra directo sus 3 proyectos ("menos").
 3. **Contenido desde la v1**

@@ -303,7 +303,7 @@ const list: Step[] = [
       options: [
         { id: 'res:1', label: 'Result 1', to: 'num-1' },
         { id: 'res:2', label: 'Result 2', to: 'num-2' },
-        { id: 'res:prod', label: 'The system in production', to: 'num-prod' },
+        { id: 'res:prod', label: 'Sign language translator', to: 'num-prod' },
       ],
       done: 'ya-se',
       doneLabel: 'I have seen enough',
@@ -355,7 +355,7 @@ const list: Step[] = [
     menu: 'hub-resultados',
     blocks: [
       {
-        eyebrow: 'The system in production',
+        eyebrow: 'Result 03',
         title: '<5 s',
         body: 'Sign language translator. Requirement: under 5 s end to end.',
       },
