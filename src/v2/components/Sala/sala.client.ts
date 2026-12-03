@@ -1,5 +1,5 @@
 import type { Block, Option, Script, Step } from '../../data/types';
-import { resolve, type State } from './engine';
+import { createState, markSeen, redirect, resolve, sanitize, type State } from './engine';
 import { note, setSound, soundPref } from './sound';
 
 // Tiempos únicos del runtime (ms), tomados del animatic. Con movimiento reducido, todo a 0:
@@ -28,7 +28,7 @@ const shortcut = $('[data-shortcut]');
 const exits = $('[data-exits]');
 const sosBox = $('[data-sospecha]');
 
-let state: Saved = { step: script.start };
+let state: Saved = createState(script.start);
 let lastK = 1;
 let tasks: { fn: () => void; id: number }[] = [];
 let options: HTMLButtonElement[] = [];
@@ -66,12 +66,13 @@ const stop = () => {
 
 function load(): Saved {
   try {
-    const s = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
-    if (s && script.steps[s.step]) return s;
+    const raw = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
+    const s = sanitize(raw, (id) => id in script.steps);
+    if (s) return { ...s, sos: raw.sos ?? null };
   } catch {
     /* sessionStorage bloqueado o JSON roto: empezar de cero */
   }
-  return { step: script.start };
+  return createState(script.start);
 }
 
 // Se guarda en cada paso: el atajo a proyectos ya lleva el estado vigente.
@@ -142,6 +143,9 @@ function pick(o: Option, btn: HTMLElement) {
 }
 
 function enter(id: string, instant = false) {
+  // Un menú con todo visto no se muestra.
+  const target = redirect(script.steps[id], state);
+  if (target !== id) return enter(target, instant);
   stop();
   const step = script.steps[id];
   const t = (ms: number) => (instant ? 0 : ms);
@@ -222,6 +226,36 @@ function enter(id: string, instant = false) {
     return; // la elección avanza el paso
   }
 
+  if (step.hub) {
+    const { hub } = step;
+    const list = document.createElement('div');
+    const add = (label: string) => {
+      const b = tpl('t-option') as HTMLButtonElement;
+      b.textContent = label;
+      options.push(b);
+      list.append(b);
+      return b;
+    };
+    for (const o of hub.options) {
+      const b = add(o.label);
+      if (state.seen.includes(o.id)) {
+        b.dataset.seen = '';
+        b.setAttribute('aria-label', `${o.label} (${script.ui.seen})`);
+      }
+      b.onclick = () => pick(o, b);
+    }
+    const done = add(hub.doneLabel);
+    done.onclick = () => pick({ label: hub.doneLabel, to: hub.done }, done);
+    box.append(list);
+    later(() => {
+      list.dataset.in = '';
+      const a = document.activeElement;
+      if (!a || a === document.body || box.contains(a))
+        (options.find((b) => !('seen' in b.dataset)) ?? done).focus();
+    }, at);
+    return; // la elección avanza el paso
+  }
+
   if (step.blocks) {
     const wrap = renderBlocks(step.blocks);
     box.append(wrap);
@@ -236,6 +270,14 @@ function enter(id: string, instant = false) {
     btn.textContent = script.ui.continue;
     btn.onclick = () => go(next);
     ctl.append(btn);
+    // "volver al menú" no marca la rama como vista; sobra si "continuar" ya vuelve.
+    const { menu } = step;
+    if (menu && next !== menu) {
+      const back = tpl('t-continue') as HTMLButtonElement;
+      back.textContent = script.ui.menu;
+      back.onclick = () => enter(menu);
+      ctl.append(back);
+    }
     box.append(ctl);
     phase = 'reveal';
     // `hold` es pausa mínima y no se omite ni al retomar (solo cámara y pose son instantáneas).
@@ -259,12 +301,25 @@ function gesture() {
   else if (phase === 'ready') advance?.();
 }
 
+// Una rama queda vista cuando se avanza desde su último paso de vuelta al menú.
+function finishBranch(next: NonNullable<Step['next']>) {
+  const hub = typeof next === 'string' ? script.steps[next].hub : undefined;
+  for (const o of hub?.options ?? []) {
+    let id: Step['next'] = o.to;
+    while (typeof id === 'string' && id !== next) {
+      if (id === state.step) markSeen(state, o.id);
+      id = script.steps[id].next;
+    }
+  }
+}
+
 function go(next: NonNullable<Step['next']>) {
+  finishBranch(next);
   try {
     enter(resolve(next, state));
   } catch {
     // Estado guardado incoherente (p. ej. sin modo): reiniciar.
-    state = { step: script.start };
+    state = createState(script.start);
     enter(script.start, true);
   }
 }

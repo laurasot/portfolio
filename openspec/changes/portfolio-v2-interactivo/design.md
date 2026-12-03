@@ -124,7 +124,7 @@ Voz de la v2: tercera persona, breve. Claude escribe es y traduce en (misma estr
   - `ideas:fav` → `fav` (next `hub-ideas`)
   - `ideas:raras` → `raras` → `duda` (next `hub-ideas`); `raras.menu` y `duda.menu` = `hub-ideas`
   - `done: 'ya-se'`
-- **Resultados** `hub-resultados`: se parte `num-1` (hoy 2 bloques) en `num-1`, `num-2`, `num-prod` (un bloque cada uno); opciones `res:1`, `res:2`, `res:prod` ("El sistema en producción").
+- **Resultados** `hub-resultados`: se parte `num-1` (hoy 2 bloques) en `num-1`, `num-2`, `num-prod` (un bloque cada uno); opciones `res:1`, `res:2`, `res:prod` ("Traductor de lengua de señas").
 - **Honestidad** `hub-honestidad`: se parte `real-1` en `real-1` (lo que hizo), `real-2` (lo que aprende), `real-3` (una opinión); opciones `hon:hizo`, `hon:aprende`, `hon:opinion`.
 - **Elegancia**: sin hub. `menos-1` (3 proyectos) → `menos-2` → `ya-se`, sin cambios de estructura.
 - **Final compartido**: `ya-se` → `quien` → `fin` (`giro` eliminado; `fin` conserva `pose: 'giro'`, `plaque`, `ui.exits`).

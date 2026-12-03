@@ -26,10 +26,15 @@ const q2Options: Option[] = [
   { label: 'Reconocimiento', set: { q2: 'reconocimiento' }, note: 587.33, to: 'a-reconocimiento' },
 ];
 
-// Tras Q2 cada modo entra a su primer paso lineal (los menús llegan con los hubs).
+// Tras Q2 cada modo entra a su menú; Elegancia va directo.
 const afterQ2: Next = {
   by: 'mode',
-  to: { ideas: 'exp-1', resultados: 'num-1', honestidad: 'real-1', elegancia: 'menos-1' },
+  to: {
+    ideas: 'hub-ideas',
+    resultados: 'hub-resultados',
+    honestidad: 'hub-honestidad',
+    elegancia: 'menos-1',
+  },
 };
 
 const list: Step[] = [
@@ -199,13 +204,31 @@ const list: Step[] = [
   },
   // Escena 3: una rama por modo
   {
+    id: 'hub-ideas',
+    pose: 'pensando',
+    camera: 1.15,
+    ui: { exit: true },
+    top: 220,
+    lines: ['¿Qué quieres ver?'],
+    hub: {
+      options: [
+        { id: 'ideas:exp', label: 'El experimento que casi no funcionó', to: 'exp-1' },
+        { id: 'ideas:fav', label: 'Mis favoritos', to: 'fav' },
+        { id: 'ideas:raras', label: 'Lo que salió raro', to: 'raras' },
+      ],
+      done: 'ya-se',
+      doneLabel: 'Ya vi suficiente',
+    },
+  },
+  {
     id: 'exp-1',
     pose: 'pensando',
     camera: 1.15,
     ui: { exit: true },
     top: 220,
     hold: 1200,
-    next: 'fav',
+    next: 'hub-ideas',
+    menu: 'hub-ideas',
     lines: ['Este casi no funcionó. Por eso es de mis favoritos.'],
     blocks: [
       {
@@ -225,12 +248,13 @@ const list: Step[] = [
     dim: true,
     postit: 'favorito ★',
     hold: 1200,
-    next: 'raras',
+    next: 'hub-ideas',
+    menu: 'hub-ideas',
     lines: ['Ese también me gusta.', 'Los otros tienen más estrellas en GitHub, pero bueno.'],
     blocks: [
-      { eyebrow: 'Proyecto', title: todo('proyecto exitoso A') },
-      { eyebrow: 'Proyecto', title: todo('proyecto exitoso B') },
-      { eyebrow: 'Proyecto · el que abriste', title: todo('proyecto pequeño o experimental') },
+      { eyebrow: 'Proyecto', title: page.projects[1].name },
+      { eyebrow: 'Proyecto', title: page.projects[0].name },
+      { eyebrow: 'Proyecto', title: page.projects[4].name },
     ],
   },
   {
@@ -242,6 +266,7 @@ const list: Step[] = [
     dim: true,
     hold: 1200,
     next: 'duda',
+    menu: 'hub-ideas',
     lines: ['Esto no salió como esperaba.', 'Pero salió algo.'],
     blocks: [
       { eyebrow: 'Cosa rara 01', title: todo('qué pasó') },
@@ -256,7 +281,8 @@ const list: Step[] = [
     top: 220,
     postit: 'no tocar, se cae',
     hold: 1200,
-    next: 'ya-se',
+    next: 'hub-ideas',
+    menu: 'hub-ideas',
     lines: ['Aquí es donde se pone interesante.'],
     blocks: [
       {
@@ -267,18 +293,90 @@ const list: Step[] = [
     ],
   },
   {
+    id: 'hub-resultados',
+    pose: 'pensando',
+    camera: 1.15,
+    ui: { exit: true },
+    top: 220,
+    lines: ['¿Qué quieres ver?'],
+    hub: {
+      options: [
+        { id: 'res:1', label: 'Resultado 1', to: 'num-1' },
+        { id: 'res:2', label: 'Resultado 2', to: 'num-2' },
+        { id: 'res:prod', label: 'Traductor de lengua de señas', to: 'num-prod' },
+      ],
+      done: 'ya-se',
+      doneLabel: 'Ya vi suficiente',
+    },
+  },
+  {
     id: 'num-1',
     pose: 'pensando',
     camera: 1.15,
     ui: { exit: true },
     top: 220,
     hold: 1200,
-    next: 'ya-se',
-    lines: [todo('línea de apertura de Resultados')],
+    next: 'hub-resultados',
+    menu: 'hub-resultados',
+    lines: ['Números. Sin adjetivos.'],
     blocks: [
-      { eyebrow: 'Resultado 01', title: todo('número'), body: todo('qué mide y de dónde sale') },
-      { eyebrow: 'Resultado 02', title: todo('número'), body: todo('qué mide y de dónde sale') },
+      {
+        eyebrow: 'Resultado 01',
+        title: '<3 s',
+        body: 'Asistente de ventas: detecta en la conversación qué proyecto se menciona.',
+      },
     ],
+  },
+  {
+    id: 'num-2',
+    pose: 'pensando',
+    camera: 1.15,
+    ui: { exit: true },
+    top: 220,
+    hold: 1200,
+    next: 'hub-resultados',
+    menu: 'hub-resultados',
+    blocks: [
+      {
+        eyebrow: 'Resultado 02 · en desarrollo',
+        title: '<3 s',
+        body: 'SpeakFlow: tiempo para sugerir una respuesta durante una reunión.',
+      },
+    ],
+  },
+  {
+    id: 'num-prod',
+    pose: 'pensando',
+    camera: 1.15,
+    ui: { exit: true },
+    top: 220,
+    hold: 1200,
+    next: 'hub-resultados',
+    menu: 'hub-resultados',
+    blocks: [
+      {
+        eyebrow: 'Resultado 03',
+        title: '<5 s',
+        body: 'Traductor de lengua de señas. Requisito: menos de 5 s de extremo a extremo.',
+      },
+    ],
+  },
+  {
+    id: 'hub-honestidad',
+    pose: 'pensando',
+    camera: 1.15,
+    ui: { exit: true },
+    top: 220,
+    lines: ['¿Qué quieres ver?'],
+    hub: {
+      options: [
+        { id: 'hon:hizo', label: 'Lo que hizo ella', to: 'real-1' },
+        { id: 'hon:aprende', label: 'Lo que está aprendiendo', to: 'real-2' },
+        { id: 'hon:opinion', label: 'Una opinión suya', to: 'real-3' },
+      ],
+      done: 'ya-se',
+      doneLabel: 'Ya vi suficiente',
+    },
   },
   {
     id: 'real-1',
@@ -287,12 +385,47 @@ const list: Step[] = [
     ui: { exit: true },
     top: 220,
     hold: 1200,
-    next: 'ya-se',
+    next: 'hub-honestidad',
+    menu: 'hub-honestidad',
     lines: [todo('línea de apertura de Honestidad')],
     blocks: [
-      { eyebrow: 'Lo que hizo ella', title: todo('lo que hizo ella') },
-      { eyebrow: 'Lo que está aprendiendo', title: todo('lo que está aprendiendo') },
-      { eyebrow: 'Una opinión suya', title: todo('una opinión suya') },
+      {
+        eyebrow: 'Lo que hizo ella',
+        title: 'Construye sistemas de IA en tiempo real y cloud.',
+        body: 'Y los documenta por sus decisiones: la restricción, la arquitectura y el porqué.',
+      },
+    ],
+  },
+  {
+    id: 'real-2',
+    pose: 'base',
+    camera: 1.15,
+    ui: { exit: true },
+    top: 220,
+    hold: 1200,
+    next: 'hub-honestidad',
+    menu: 'hub-honestidad',
+    blocks: [
+      {
+        eyebrow: 'Lo que está aprendiendo',
+        title: todo('lo que está aprendiendo'),
+      },
+    ],
+  },
+  {
+    id: 'real-3',
+    pose: 'base',
+    camera: 1.15,
+    ui: { exit: true },
+    top: 220,
+    hold: 1200,
+    next: 'hub-honestidad',
+    menu: 'hub-honestidad',
+    blocks: [
+      {
+        eyebrow: 'Una opinión suya',
+        title: todo('una opinión suya'),
+      },
     ],
   },
   // Elegancia: sin sospecha ni atajo; el tema hueso lo da CSS vía data-mode
@@ -305,9 +438,9 @@ const list: Step[] = [
     next: 'menos-2',
     lines: ['Entonces menos.'],
     blocks: [
-      { eyebrow: 'Proyecto', title: todo('proyecto 1'), body: todo('una línea') },
-      { eyebrow: 'Proyecto', title: todo('proyecto 2'), body: todo('una línea') },
-      { eyebrow: 'Proyecto', title: todo('proyecto 3'), body: todo('una línea') },
+      { eyebrow: 'Proyecto', title: page.projects[1].name, body: page.projects[1].line },
+      { eyebrow: 'Proyecto', title: page.projects[0].name, body: page.projects[0].line },
+      { eyebrow: 'Proyecto', title: page.projects[3].name, body: page.projects[3].line },
     ],
   },
   {
@@ -356,6 +489,8 @@ const script: Script = {
   ui: {
     soundPrompt: '¿Con sonido?',
     continue: 'continuar',
+    menu: 'volver al menú',
+    seen: 'visto',
     yes: 'Sí',
     no: 'No',
     exit: page.ui.exit,

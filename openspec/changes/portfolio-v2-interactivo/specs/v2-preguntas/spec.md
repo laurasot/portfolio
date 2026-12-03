@@ -26,7 +26,7 @@ Ideas, Resultados y Honestidad DEBEN tener un paso hub con el título "¿Qué qu
 | Modo | Opciones del hub |
 |---|---|
 | Ideas | El experimento que casi no funcionó (exp-1); Mis favoritos (fav); Lo que salió raro (raras, luego duda) |
-| Resultados | Resultado 1; Resultado 2; El sistema en producción (Traductor de lengua de señas, < 5 s) |
+| Resultados | Resultado 1; Resultado 2; Traductor de lengua de señas (< 5 s) |
 | Honestidad | Lo que hizo ella; Lo que está aprendiendo; Una opinión suya |
 
 **Escenario: abrir una rama**
